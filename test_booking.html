@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Booking</title>
+</head>
+<body>
+    <h1>Test Booking Form</h1>
+    <form method="POST" action="http://127.0.0.1:8000/api/bookings" id="testForm">
+        <input type="hidden" name="car_id" value="1">
+        <input type="text" name="name" value="Test Customer" placeholder="Name">
+        <input type="text" name="phone" value="08123456789" placeholder="Phone">
+        <input type="email" name="email" value="test@example.com" placeholder="Email">
+        <input type="date" name="pickup_date" value="2026-07-10" placeholder="Pickup Date">
+        <input type="time" name="pickup_time" value="10:00" placeholder="Pickup Time">
+        <textarea name="notes" placeholder="Notes">Test booking</textarea>
+        <button type="submit">Test Booking</button>
+    </form>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/bookings', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                console.log('Response:', result);
+                alert(JSON.stringify(result, null, 2));
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>
